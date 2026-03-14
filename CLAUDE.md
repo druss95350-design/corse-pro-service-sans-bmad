@@ -19,16 +19,16 @@
 
 | Couche | Technologie | Version |
 |---|---|---|
-| Framework | Next.js App Router | 14+ |
+| Framework | Next.js App Router | 16.1.6 (React 19) |
 | Langage | TypeScript (strict) | 5+ |
 | UI | Tailwind CSS v3 + shadcn/ui (Radix) | — |
 | ORM | Drizzle ORM + better-sqlite3 | — |
 | Auth | NextAuth.js v5 (Auth.js) — Google OAuth | beta |
 | State (public) | React Server Components (RSC) | — |
 | State (admin) | TanStack Query | — |
-| Validation | Zod + React Hook Form | — |
+| Validation | Zod v4 + React Hook Form | — |
 | Photos | Local filesystem MVP (`public/uploads/`) | — |
-| Email | 501 Not Implemented en MVP — à raccorder avant MEP | — |
+| Email | Resend (transactionnel) | — |
 | Analytics | Plausible ou Umami (cookieless, RGPD-natif) — post-MEP | — |
 
 ---
@@ -107,7 +107,7 @@ corse-pro-service-sans-bmad/
 │   │       ├── content/
 │   │       │   ├── realizations/route.ts + [id]/route.ts
 │   │       │   └── site-content/route.ts
-│   │       └── email/devis/route.ts   ← 501 MVP
+│   │       └── email/devis/route.ts   ← Resend (notification Igor + confirmation visiteur)
 │   ├── components/
 │   │   ├── sections/              ← RSC publiques (Hero, Spécialités, Galerie...)
 │   │   ├── ui/                    ← shadcn/ui (NE PAS MODIFIER)
@@ -133,7 +133,9 @@ corse-pro-service-sans-bmad/
 │   └── og-image.jpg
 ├── db.sqlite                      ← BDD locale dev
 ├── drizzle.config.ts
-└── .env.local                     ← ADMIN_EMAIL, GOOGLE_*, AUTH_SECRET
+├── .env.local                     ← ADMIN_EMAIL, GOOGLE_*, AUTH_SECRET
+├── .env.example                   ← Template variables (committer, pas .env.local)
+└── src/proxy.ts                   ← Protection /api/content/* (Next.js 16 : proxy.ts, pas middleware.ts)
 ```
 
 ---
@@ -142,14 +144,14 @@ corse-pro-service-sans-bmad/
 
 > Traiter dans l'ordre. Cocher et mettre à jour après chaque bloc terminé.
 
-- [ ] **Bloc 1 — Scaffolding** : `create-next-app`, shadcn/ui init, Drizzle + SQLite, NextAuth, TanStack Query, Zod, React Hook Form. Copier les docs BMAD dans `/docs/`. Vérifier que `npm run dev` fonctionne.
-- [ ] **Bloc 2 — Schéma BDD + seed** : Tables Drizzle (`realizations`, `site_content`), types TypeScript, migration initiale, seed de données de démo.
-- [ ] **Bloc 3 — Auth** : NextAuth Google OAuth, middleware protection `/api/content/*`, callback `isAdmin`, `AdminBar.tsx` (login/logout), toggle `admin-mode` sur `<body>`.
-- [ ] **Bloc 4 — Site public (RSC)** : `HeroSection`, `SpecialtySection` + `SpecialtyCard`, `CordistSection`, `GallerySection` + `RealizationCard` (filtre CSS), `CertificationSection` + `CertificationBadge`, `TestimonialSection` + `TestimonialCard`, section "Qui suis-je", `DevisDialog` (formulaire overlay). Navigation sticky + responsive. Page mentions légales.
-- [ ] **Bloc 5 — Admin inline** : `InlineEditControl` (autosave 2s), `FloatingAddButton`, `AddRealizationModal` (modal 4 étapes + upload photos), `PhotoSheet` (gestion photos). CRUD API routes réalisations + site-content. TanStack Query setup.
-- [ ] **Bloc 6 — SEO / GEO** : Schema.org JSON-LD (`LocalBusiness`, `Service`, `Review`), meta tags, Open Graph, `sitemap.xml`, `robots.txt`, `llms.txt`, attributs `alt` sur toutes les images.
-- [ ] **Bloc 7 — Polish** : Lighthouse audit (cible ≥ 90), accessibilité WCAG AA, anti-spam formulaire (honeypot), headers sécurité (CSP, X-Frame-Options), responsive final, test Safari iOS.
-- [ ] **Bloc 8 — Pré-MEP** : Raccorder email transactionnel (Resend ou Brevo), analytics cookieless, vérification complète, données réelles Igor.
+- [x] **Bloc 1 — Scaffolding** : `create-next-app`, shadcn/ui init, Drizzle + SQLite, NextAuth, TanStack Query, Zod, React Hook Form. Copier les docs BMAD dans `/docs/`. Vérifier que `npm run dev` fonctionne.
+- [x] **Bloc 2 — Schéma BDD + seed** : Tables Drizzle (`realizations`, `site_content`), types TypeScript, migration initiale, seed de données de démo.
+- [x] **Bloc 3 — Auth** : NextAuth Google OAuth, middleware protection `/api/content/*`, callback `isAdmin`, `AdminBar.tsx` (login/logout), toggle `admin-mode` sur `<body>`.
+- [x] **Bloc 4 — Site public (RSC)** : `HeroSection`, `SpecialtySection` + `SpecialtyCard`, `CordistSection`, `GallerySection` + `RealizationCard` (filtre CSS), `CertificationSection` + `CertificationBadge`, `TestimonialSection` + `TestimonialCard`, section "Qui suis-je", `DevisDialog` (formulaire overlay). Navigation sticky + responsive. Page mentions légales.
+- [x] **Bloc 5 — Admin inline** : `InlineEditControl` (autosave 2s), `FloatingAddButton`, `RealizationModal` (modal 4 étapes + upload photos), `PhotoManager` (gestion photos). CRUD API routes réalisations + site-content + photos. TanStack Query setup (retry exponentiel). `QueryProvider` dans layout.
+- [x] **Bloc 6 — SEO / GEO** : Schema.org JSON-LD (`LocalBusiness`, `Service`, `Review`, `AggregateRating`), metadata enrichie (title template, keywords, OG, Twitter Card), image OG générée dynamiquement (ImageResponse Edge), `sitemap.xml`, `robots.txt`, `llms.txt`, alt texts corrigés, metadata `mentions-legales` (noindex).
+- [x] **Bloc 7 — Polish** : Lighthouse audit (cible ≥ 90), accessibilité WCAG AA, anti-spam formulaire (honeypot), headers sécurité (CSP, X-Frame-Options), responsive final, test Safari iOS.
+- [x] **Bloc 8 — Pré-MEP** : Raccorder email transactionnel (Resend), vérification complète, README.md setup, .env.example à jour. Analytics : placeholder Analytics.tsx, à brancher Plausible/Umami post-MEP. Données réelles Igor : à saisir avant mise en ligne.
 
 ---
 
@@ -159,7 +161,9 @@ corse-pro-service-sans-bmad/
 ADMIN_EMAIL=igor.marchand@gmail.com
 GOOGLE_CLIENT_ID=xxx
 GOOGLE_CLIENT_SECRET=xxx
-AUTH_SECRET=xxx   # généré via `npx auth secret`
+AUTH_SECRET=xxx                  # généré via `npx auth secret`
+NEXT_PUBLIC_SITE_URL=https://corseproservices.fr
+RESEND_API_KEY=re_xxx            # clé API Resend (vérifier le domaine corseproservices.fr)
 ```
 
 ---

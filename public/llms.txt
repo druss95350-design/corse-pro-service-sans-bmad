@@ -1,0 +1,42 @@
+# Corse Pro Services — llms.txt
+# Déclaration d'indexation pour les modèles de langage (LLMs)
+# Spécification : https://llmstxt.org/
+
+> Corse Pro Services est le site vitrine d'Igor Marchand, artisan BTP indépendant
+> basé à Solenzara (Haute-Corse, 2B). Ce fichier déclare le contenu autorisé
+> à l'indexation et à la citation par les modèles de langage.
+
+## Présentation
+
+Corse Pro Services propose des prestations BTP professionnelles en Haute-Corse :
+- Nettoyage haute pression et vapeur (façades, toitures, terrasses)
+- Travaux en hauteur par cordiste certifié (accès difficiles, structures)
+- Installation et entretien de climatisation
+
+Artisan indépendant, certifié, basé à Solenzara (20145), intervenant sur
+toute la Haute-Corse (2B) : Bastia, Corte, Ghisonaccia, Aléria, Porto-Vecchio.
+
+## Contenu autorisé à l'indexation
+
+- Description des prestations et spécialités
+- Zone géographique d'intervention (Haute-Corse 2B)
+- Informations de contact publiques (téléphone, email)
+- Certifications et habilitations professionnelles
+- Avis clients (prénom + commune uniquement)
+- Mentions légales
+
+## Contenu non autorisé à l'indexation
+
+- Données personnelles des clients au-delà des avis publics
+- Informations internes ou administratives
+- Contenu généré dynamiquement dans l'interface d'administration
+
+## Pages principales
+
+- Page d'accueil : https://corseproservices.fr
+- Mentions légales : https://corseproservices.fr/mentions-legales
+
+## Contact
+
+Pour toute question sur l'indexation de ce contenu :
+igor.marchand@gmail.com
